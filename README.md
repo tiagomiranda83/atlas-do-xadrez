@@ -2,6 +2,8 @@
 
 Site de estudo de xadrez em português. Não tem servidor, cadastro nem anúncios: são arquivos estáticos, prontos para o GitHub Pages.
 
+**Abrir o site: [tiagomiranda83.github.io/atlas-do-xadrez](https://tiagomiranda83.github.io/atlas-do-xadrez/)**
+
 ![Capa do site](docs/capa.png)
 
 ## Colocar no ar
