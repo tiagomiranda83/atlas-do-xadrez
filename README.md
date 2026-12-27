@@ -29,11 +29,12 @@ No celular, "Adicionar à tela inicial" instala o site como aplicativo. O que j�
 | Seção | O que faz |
 |---|---|
 | **Táticas** | 119 mil problemas do Lichess, 66 temas. No seu nível, por tema, por faixa de rating, escada crescente, contra o relógio, sobrevivência, desafio do dia e revisão dos erros em 1, 3, 7, 16 e 35 dias |
-| **Aberturas** | 24 repertórios: a linha de memória e depois a teoria, contra uma base de 309 mil partidas de mestres |
+| **Aberturas** | O seu próprio repertório, com revisão espaçada, e 24 prontos: a linha de memória e depois a teoria, contra uma base de 309 mil partidas de mestres |
 | **Mestres** | 100 partidas célebres para adivinhar os lances; o motor compara a escolha com a da partida |
 | **Finais** | 24 posições essenciais contra o Stockfish |
 | **Tabuleiro** | Nome de cada lance, linhas de mestres, Stockfish 18, revisão da partida, professor com IA e jogo contra o computador |
-| **Progresso** | Rating, aproveitamento por tema, tipos de erro, metas, recordes e conquistas |
+| **Minhas partidas** | Busca no Lichess e no Chess.com, ou PGN; o motor acha os lances ruins e faz deles problemas |
+| **Progresso** | Relatório da semana, rating, aproveitamento por tema, tipos de erro, metas, recordes e conquistas |
 
 ## Professor com ChatGPT
 
@@ -53,7 +54,7 @@ No Windows, dê dois cliques em `computador/Abrir com motores.bat`. Para ligar o
 
 ## Onde fica o progresso
 
-No navegador de cada pessoa. Em *Progresso > Copiar código*, dá para levar tudo a outro aparelho. Limpar os dados do navegador apaga o progresso.
+No navegador de cada pessoa. Em *Progresso > Baixar cópia*, dá para guardar um arquivo e levar tudo a outro aparelho. Limpar os dados do navegador apaga o progresso.
 
 ## Estrutura
 

@@ -10,6 +10,22 @@ function attackers(g,f,r,c){const o=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++)i
 /* balanço de trocas na casa, para quem acaba de colocar a peça ali */
 function see(g,f,r,side){const p=g[f][r];if(!p)return 0;const A=attackers(g,f,r,side).sort((a,b)=>VAL[a[2]]-VAL[b[2]]);if(!A.length)return 0;const h=g.map(x=>x.slice()),[a,b,t]=A[0];if(t==='k'&&attackers(g,f,r,p.c).length)return 0;h[f][r]=h[a][b];h[a][b]=null;return Math.max(0,VAL[p.t]-see(h,f,r,p.c))}
 function passed(g,f,r,c){const d=c==='w'?1:-1;for(let y=r+d;y>=0&&y<8;y+=d)for(const x of[f-1,f,f+1])if(inb(x,y)&&g[x][y]&&g[x][y].t==='p'&&g[x][y].c!==c)return false;return true}
+/* o que o lance faz, quando não há recurso tático: pressão, defesa, apoio, proposta de troca... */
+function ideia(g,g0,f,r,a,b,me,op,rr){const t=g[f][r].t,d=me==='w'?1:-1,nm=(x,y)=>isq(x,y),era=att(g0,a,b).map(q=>q.join()),A=att(g,f,r),pl={q:'damas',r:'torres',b:'bispos',n:'cavalos'};
+ if(t==='p'){let K;for(let x=0;x<8;x++)for(let y=0;y<8;y++)if(g[x][y]&&g[x][y].c===op&&g[x][y].t==='k')K=[x,y];const cnt=(c,F)=>F.reduce((n,x)=>n+g[x].filter(p=>p&&p.t==='p'&&p.c===c).length,0);
+  if(f<=1&&rr>=3&&rr<=4&&cnt(me,[0,1,2])===2&&cnt(op,[0,1,2])===3&&g[3].filter(p=>p&&p.t==='p').length===2)return'Ataque de minoria';
+  if(rr>=3&&K&&Math.abs(K[0]-f)<=1&&(me==='w'?K[1]>=6:K[1]<=1)&&(K[0]>=5||K[0]<=2))return'Assalto de peões ao rei';
+  for(const[x,y]of A)if(g[x][y]&&g[x][y].c===me&&g[x][y].t==='p'&&(x===3||x===4))return'Apoio a '+nm(x,y);
+  if((f===0||f===7||f===1||f===6)&&rr===2){const x=f===0?1:f===7?6:f,y=r+d;if(x!==f)return'Controle de '+nm(x,y)}
+  const ini=b===(me==='w'?1:6),h=me==='w'?0:7,bp=x=>g[x][h]&&g[x][h].t==='b'&&g[x][h].c===me;if(ini&&rr===2&&(f===3&&bp(2)||f===4&&bp(5)))return'Abre caminho para o bispo';if(ini&&rr===2&&(f===6&&bp(5)||f===1&&bp(2)))return'Prepara o fianqueto';if(ini&&(f===2||f===5)&&rr===3)return'Luta pelo centro';return''}
+ const V=VAL[t],inim=A.map(([x,y])=>[g[x][y],x,y]).filter(([p])=>p&&p.c===op),nov=inim.filter(([,x,y])=>!era.includes(x+','+y));
+ const tr=nov.find(([p,x,y])=>p.t===t&&t!=='k'&&attackers(g,x,y,op).length);if(tr&&attackers(g,f,r,me).length)return'Proposta de troca de '+pl[t];
+ if(attackers(g0,a,b,op).some(([, ,z])=>VAL[z]<V)&&!attackers(g,f,r,op).some(([, ,z])=>VAL[z]<V)){if(t!=='k'&&(me==='w'?r<=b:r>=b))return'Retirada d'+(t==='r'||t==='q'?'a ':'o ')+np(t)}
+ const pe=nov.filter(([p])=>p.t==='p').map(([,x,y])=>[x,y,attackers(g,x,y,me).length-attackers(g,x,y,op).length]).sort((u,v)=>v[2]-u[2])[0];if(pe)return(t==='k'?'Rei ataca ':'Pressão em ')+nm(pe[0],pe[1]);
+ for(const[x,y]of A){const p=g[x][y];if(!p||p.c!==me||p.t==='k'||era.includes(x+','+y))continue;const e=attackers(g,x,y,op).length;if(e&&attackers(g0,x,y,me).length<=e)return'Defesa de '+nm(x,y)}
+ for(const[x,y]of A){const p=g[x][y];if(!p||p.c!==me)continue;if('qr'.includes(t)&&'qr'.includes(p.t)&&x===f)return'Bateria na coluna';if('qb'.includes(t)&&'qb'.includes(p.t)&&p.t!==t&&x!==f&&y!==r)return'Bateria na diagonal'}
+ if(t==='r'&&rr===2&&(me==='w'?b===0:b===7))return'Torre pela terceira fila';
+ const ce=A.find(([x,y])=>(x===3||x===4)&&(y===3||y===4)&&!era.includes(x+','+y));if(ce&&t!=='k')return'Controle de '+nm(ce[0],ce[1]);return''}
 function motifs(m,f0,f1,pv){const o=[],g=grid(f1),g0=grid(f0),[f,r]=sqi(m.to),[a,b]=sqi(m.from),me=m.color,op=me==='w'?'b':'w',rr=me==='w'?r:7-r,pc=g[f][r];
  const fl=m.flags;if(fl.includes('k'))return['Roque pequeno'];if(fl.includes('q'))return['Roque grande'];
  const mate=m.san.endsWith('#'),chk=/[+#]$/.test(m.san);if(mate)return['Xeque-mate',...(m.promotion?['Promoção a '+np(m.promotion)]:[])];
@@ -34,6 +50,7 @@ function motifs(m,f0,f1,pv){const o=[],g=grid(f1),g0=grid(f0),[f,r]=sqi(m.to),[a
  let n=0;for(const x of g)for(const p of x)if(p&&!'pk'.includes(p.t))n+=VAL[p.t];
  if(pc.t==='k'&&n<=26&&rr>=1&&rr>(me==='w'?b:7-b))o.push('Rei ativo');
  if((pc.t==='n'||pc.t==='b')&&b===(me==='w'?0:7)&&!m.captured&&!o.length)o.push('Desenvolvimento');
+ if(!m.captured&&!chk&&(!o.length||o[0]==='Desenvolvimento')){const x=ideia(g,g0,f,r,a,b,me,op,rr);if(x)o.push(x)}
  if(!o.length&&!m.captured&&!chk&&(pc.t==='n'||pc.t==='q')&&(f===3||f===4)&&(r===3||r===4))o.push((pc.t==='n'?'Cavalo centralizado':'Dama centralizada'));
  if(!o.length&&chk)o.push('Xeque');
  if(!o.length&&m.captured)o.push(lose>0?'Captura':'Captura de '+np(m.captured));
