@@ -1,0 +1,7 @@
+{
+  "motores": {
+    "Leela": { "caminho": "", "argumentos": [], "opcoes": {} },
+    "Stockfish completo": { "caminho": "", "opcoes": { "Threads": 4, "Hash": 512 } }
+  },
+  "token_lichess": ""
+}
