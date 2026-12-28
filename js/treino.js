@@ -64,7 +64,7 @@ async function tatica(cfg){const T={k:'tat',cfg,est:'carrega',i:0,q:[],ok:0,er:0
   const e=P.err.find(x=>x.p[0]===r[0]),J=[1,3,7,16,35];if(!ok){if(e){e.b=0;e.d=h+1}else{P.err.push({p:r,b:0,d:cfg.m==='corrida'?h:h+1,s:this.sty});if(P.err.length>250)P.err.shift()}}else if(e&&!dic){e.b++;if(e.b>=J.length||e.b>=3&&cfg.m!=='erros'){P.err=P.err.filter(x=>x!==e);P.rec.corr=(P.rec.corr||0)+1}else e.d=h+J[e.b]}
   if(cfg.m==='escada'){this.alvo=Math.max(400,Math.min(2790,this.alvo+(ok?(dic?0:30):-45)));P.rec.esc=Math.max(P.rec.esc||0,ok&&!dic?r[3]:0)}
   if(cfg.m==='dia'){const d=P.dd[hoje()]=P.dd[hoje()]||[];if(d[this.feito]===undefined)d[this.feito]=ok?(dic?2:1):0;const k=Object.keys(P.dd).sort();while(k.length>60)delete P.dd[k.shift()]}
-  this.res={ok,dr,pts,s};checa();salva()},
+  this.res={ok,dr,pts,s};som(ok?'certo':'erro');checa();salva()},
  acaba(){if(cfg.m==='corrida'){this.to=setTimeout(()=>TR===this&&this.segue(),RM?100:350);return}this.panel()},
  segue(){if(cfg.m==='corrida'&&(this.er>=3||cfg.c!=='sv'&&this.resta<=0))return this.termina();this.feito++;this.prox()},
  termina(){clearInterval(this.tm);this.est='final';this.recorde=this.ok>(P.rec[cfg.c]||0);if(this.recorde)P.rec[cfg.c]=this.ok;salva();this.panel()},
@@ -92,7 +92,7 @@ async function tatica(cfg){const T={k:'tat',cfg,est:'carrega',i:0,q:[],ok:0,er:0
 const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const acoes=L=>{const r=el('div','row ac');L.filter(Boolean).forEach(([t,f,c])=>r.append(btn(t,f,c)));return r};
 const errBox=s=>{const e=ESTILO[s]||ESTILO.padrao,d=el('div','msg erro');d.append(el('b','',e[0]),el('p','',e[1]),el('p','',e[2]));return d};
-function analisa(t){const x={s:line.map(m=>m.san),i:S0,p:t==='motor'?1:line.length};sai();tab=t;setLine(x.s,x.p,x.i);render();if(t==='motor'){if(!AN.on)AN.toggle(true)}else if(API?cfg.key:sample)askAI('Explique a combinação desta sequência: qual é o motivo tático, como reconhecê-lo na posição inicial da sequência, por que cada lance é forçado e o que falha nas defesas alternativas.')}
+function analisa(t){const x={s:line.map(m=>m.san),i:S0,p:t==='motor'?1:line.length};sai();tab=t;vista='mesa';setLine(x.s,x.p,x.i);render();if(t==='motor'){if(!AN.on)AN.toggle(true)}else if(API?coPronto():sample)askAI('Explique a combinação desta sequência: qual é o motivo tático, como reconhecê-lo na posição inicial da sequência, por que cada lance é forçado e o que falha nas defesas alternativas.')}
 
 /* ===== finais ===== */
 async function final(k){const F=FINAIS[k],T={k:'fin',est:'espera',n:0,ev:null,lock(){return this.est==='espera'},can(){return this.est==='joga'},fim(){this.e&&this.e.stop();this.morto=true},

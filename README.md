@@ -28,19 +28,30 @@ No celular, "Adicionar à tela inicial" instala o site como aplicativo. O que j�
 
 | Seção | O que faz |
 |---|---|
+| **Jogar** | Partida com um amigo por link, com relógio, conversa e revanche; sete adversários com estilos diferentes; editor de posição; preparação contra um adversário do Lichess ou Chess.com; partida ao vivo do Lichess |
 | **Táticas** | 119 mil problemas do Lichess, 66 temas. No seu nível, por tema, por faixa de rating, escada crescente, contra o relógio, sobrevivência, desafio do dia e revisão dos erros em 1, 3, 7, 16 e 35 dias |
 | **Aberturas** | O seu próprio repertório, com revisão espaçada, e 24 prontos: a linha de memória e depois a teoria, contra uma base de 309 mil partidas de mestres |
 | **Mestres** | 100 partidas célebres para adivinhar os lances; o motor compara a escolha com a da partida |
 | **Finais** | 24 posições essenciais contra o Stockfish |
-| **Tabuleiro** | Nome de cada lance, linhas de mestres, Stockfish 18, revisão da partida, professor com IA e jogo contra o computador |
-| **Minhas partidas** | Busca no Lichess e no Chess.com, ou PGN; o motor acha os lances ruins e faz deles problemas |
-| **Progresso** | Relatório da semana, rating, aproveitamento por tema, tipos de erro, metas, recordes e conquistas |
+| **Tabuleiro** | Nome de cada lance, linhas de mestres, Stockfish 18, revisão da partida, momentos-chave, ameaça do adversário, mapa de controle, setas e Coach |
+| **Partidas** | Busca no Lichess e no Chess.com, ou PGN; o motor acha os lances ruins e faz deles problemas |
+| **Progresso** | Relatório da semana, rating, aproveitamento por tema, tipos de erro, metas, recordes e conquistas. Na capa, um plano do dia montado com os pontos fracos |
+| **Ajustes** | 11 jogos de peças, 12 tabuleiros ou cores próprias, 5 ambientes, 5 conjuntos no 3D, sons e modo às cegas |
 
-## Professor com ChatGPT
+## Coach
 
-Em *Tabuleiro > Professor > Conexão com a API*, cada pessoa cola a própria chave da OpenAI. A chave fica no navegador dela e só é enviada ao endereço da API.
+Em *Tabuleiro > Coach* há duas coisas:
+
+- **Leitura sem IA.** Sempre disponível: veredito, melhor plano, ameaça do adversário, crítica do último lance, estrutura de peões, reis e o que os mestres jogaram.
+- **Conversa com IA.** O modelo pode consultar o Stockfish, testar um lance, procurar na base de mestres, desenhar no tabuleiro, ver os pontos fracos do aluno e propor um treino. Depois, o site confere cada lance escrito: os possíveis viram botões, os impossíveis aparecem sublinhados.
+
+Serviços aceitos: OpenRouter (entra com a conta, sem copiar chave, e tem modelos gratuitos com limite diário), OpenAI, Anthropic, um modelo no próprio computador (Ollama, LM Studio) ou qualquer endereço compatível. A chave fica no navegador de cada pessoa e só vai para o serviço escolhido.
 
 **Nunca escreva uma chave nos arquivos deste repositório.** Ele é público, e qualquer pessoa poderia usá-la. Prefira uma chave exclusiva, com limite de gasto.
+
+## Partida por link
+
+Os dois navegadores conversam direto, por WebRTC. Para um encontrar o outro, o site usa o servidor público e gratuito do [PeerJS](https://peerjs.com), sem garantia de disponibilidade. Algumas redes de empresa e de celular bloqueiam esse tipo de conexão. Quem criou a partida precisa manter a página aberta.
 
 ## Rodar no computador e usar outros motores
 
@@ -80,4 +91,6 @@ O conjunto é distribuído sob a **GPLv3** (arquivo `LICENSE`), por incluir o St
 - Nomes de aberturas: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), CC0, traduzidos.
 - Partidas: [rozim/ChessData](https://github.com/rozim/ChessData), até 2022.
 - Motores: [Stockfish](https://stockfishchess.org) por [stockfish.js](https://github.com/nmrugg/stockfish.js), GPLv3.
-- Peças 2D: Colin M. L. Burnett, GPLv2+. Regras: chess.js, BSD. Tabuleiro 3D: three.js, MIT.
+- Peças 2D, a partir do [Lichess](https://github.com/lichess-org/lila): Clássico, de Colin M. L. Burnett, e Mérida, de Armando Hernández Marroquin (GPLv2+); Castanha, de Alexis Luengas (Apache 2.0); Celta, Fantasia e Espacial, de Maurizio Monge (MIT); Traço, de Maxime Chupin (GPLv3+); Pixel, de therealqtpi (AGPLv3+); Papel recortado, de Nikolay Anzarov, e Brinquedo, de Kosal Sen (CC BY 4.0); Desenho animado, de RhosGFX (CC0). Os nomes em português são deste site; os desenhos não foram alterados.
+- Partida por link: [PeerJS](https://github.com/peers/peerjs), MIT.
+- Regras: chess.js, BSD. Tabuleiro 3D: three.js, MIT.
