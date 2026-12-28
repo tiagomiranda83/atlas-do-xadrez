@@ -3,7 +3,7 @@ const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth(
 const dnum=s=>{const[a,b,c]=s.split('-');return Math.round(Date.UTC(+a,b-1,+c)/864e5)};
 const PZERO=()=>({v:1,t:0,ini:0,r:1500,rd:350,n:0,ok:0,xp:0,seq:0,mseq:0,meta:10,dia:{},tema:{},est:{},log:[],err:[],rec:{},conq:{},dd:{},fin:{},ab:{},ms:{},vis:[],rep:[],bk:0});
 let P=Object.assign(PZERO(),ls.get('prog',{}));let nuvem=null,svT=0,svB=false;
-function salva(){P.t=Date.now();ls.set('prog',P);if(nuvem){clearTimeout(svT);svT=setTimeout(sobe,2500)}}
+function salva(){P.t=Date.now();ls.set('prog',P);SC.toca();if(nuvem){clearTimeout(svT);svT=setTimeout(sobe,2500)}}
 async function sobe(){if(svB){svT=setTimeout(sobe,2500);return}svB=true;try{await nuvem.set(JSON.parse(JSON.stringify(P)))}catch(e){if(['not_granted','permission_denied','not_writer'].includes(e&&e.code))nuvem=null}svB=false}
 async function ligaNuvem(){if(API||!window.claude||!claude.use)return;try{const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;const d=db.collection('data/users/'+id).doc('progresso'),s=await d.get();if(s.exists){const x=JSON.parse(JSON.stringify(s.data()));if((x.n||0)>P.n||x.n===P.n&&x.t>P.t){P=Object.assign(PZERO(),x);ls.set('prog',P);if(vista!=='mesa')ver(vista)}}else if(s.metadata&&s.metadata.fromCache)return;nuvem=d;if(P.n&&(!s.exists||s.data().t!==P.t))sobe()}catch(e){}}
 const PAT=[['Peão','p',1],['Cavalo','n',5],['Bispo','b',10],['Torre','r',15],['Dama','q',22],['Rei','k',30]];
@@ -61,7 +61,7 @@ async function tatica(cfg){const T={k:'tat',cfg,est:'carrega',i:0,q:[],ok:0,er:0
   P.n++;conta(ok);if(ok){P.ok++;this.ok++;if(!dic){P.seq++;P.mseq=Math.max(P.mseq,P.seq)}pts=dic?3:Math.round(5+r[3]/200)+Math.min(5,Math.floor(P.seq/3));ganha(pts)}else{P.seq=0;this.er++}
   for(const t of temasDe(r)){const x=P.tema[t]=P.tema[t]||[0,0];x[0]++;if(ok)x[1]++}
   P.vis.push(r[0]);if(P.vis.length>4000)P.vis=P.vis.slice(-4000);P.log.push([Math.floor(Date.now()/1000),r[0],r[3],ok?(dic?2:1):0,Math.min(s,999),Math.round(P.r),ok?'':this.sty,r[4]]);if(P.log.length>1200)P.log=P.log.slice(-1200);
-  const e=P.err.find(x=>x.p[0]===r[0]),J=[1,3,7,16,35];if(!ok){if(e){e.b=0;e.d=h+1}else{P.err.push({p:r,b:0,d:cfg.m==='corrida'?h:h+1,s:this.sty});if(P.err.length>250)P.err.shift()}}else if(e&&!dic){e.b++;if(e.b>=J.length||e.b>=3&&cfg.m!=='erros'){P.err=P.err.filter(x=>x!==e);P.rec.corr=(P.rec.corr||0)+1}else e.d=h+J[e.b]}
+  const e=P.err.find(x=>x.p[0]===r[0]),J=[1,3,7,16,35];if(e)e.u=agoraS();if(!ok){if(e){e.b=0;e.d=h+1}else{P.err.push({u:agoraS(),p:r,b:0,d:cfg.m==='corrida'?h:h+1,s:this.sty});if(P.err.length>250)P.err.shift()}}else if(e&&!dic){e.b++;if(e.b>=J.length||e.b>=3&&cfg.m!=='erros'){P.err=P.err.filter(x=>x!==e);enterra('e:'+e.p[0]);P.rec.corr=(P.rec.corr||0)+1}else e.d=h+J[e.b]}
   if(cfg.m==='escada'){this.alvo=Math.max(400,Math.min(2790,this.alvo+(ok?(dic?0:30):-45)));P.rec.esc=Math.max(P.rec.esc||0,ok&&!dic?r[3]:0)}
   if(cfg.m==='dia'){const d=P.dd[hoje()]=P.dd[hoje()]||[];if(d[this.feito]===undefined)d[this.feito]=ok?(dic?2:1):0;const k=Object.keys(P.dd).sort();while(k.length>60)delete P.dd[k.shift()]}
   this.res={ok,dr,pts,s};som(ok?'certo':'erro');checa();salva()},

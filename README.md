@@ -28,13 +28,13 @@ No celular, "Adicionar à tela inicial" instala o site como aplicativo. O que j�
 
 | Seção | O que faz |
 |---|---|
-| **Jogar** | Partida com um amigo por link, com relógio, conversa e revanche; sete adversários com estilos diferentes; editor de posição; preparação contra um adversário do Lichess ou Chess.com; partida ao vivo do Lichess |
+| **Jogar** | Partida com um amigo por link, ao vivo ou por correspondência; sete adversários com estilos diferentes; editor de posição; preparação contra um adversário do Lichess ou Chess.com; partida ao vivo do Lichess |
 | **Táticas** | 119 mil problemas do Lichess, 66 temas. No seu nível, por tema, por faixa de rating, escada crescente, contra o relógio, sobrevivência, desafio do dia e revisão dos erros em 1, 3, 7, 16 e 35 dias |
 | **Aberturas** | O seu próprio repertório, com revisão espaçada, e 24 prontos: a linha de memória e depois a teoria, contra uma base de 309 mil partidas de mestres |
 | **Mestres** | 100 partidas célebres para adivinhar os lances; o motor compara a escolha com a da partida |
 | **Finais** | 24 posições essenciais contra o Stockfish |
 | **Tabuleiro** | Nome de cada lance, linhas de mestres, Stockfish 18, revisão da partida, momentos-chave, ameaça do adversário, mapa de controle, setas e Coach |
-| **Partidas** | Busca no Lichess e no Chess.com, ou PGN; o motor acha os lances ruins e faz deles problemas |
+| **Partidas** | Busca no Lichess e no Chess.com, ou PGN; o motor acha os lances ruins e faz deles problemas, mostra os tipos de posição que mais custam, monta um plano de quatro semanas e um livro em PDF com as melhores |
 | **Progresso** | Relatório da semana, rating, aproveitamento por tema, tipos de erro, metas, recordes e conquistas. Na capa, um plano do dia montado com os pontos fracos |
 | **Ajustes** | 11 jogos de peças, 12 tabuleiros ou cores próprias, 5 ambientes, 5 conjuntos no 3D, sons e modo às cegas |
 
@@ -53,6 +53,8 @@ Serviços aceitos: OpenRouter (entra com a conta, sem copiar chave, e tem modelo
 
 Os dois navegadores conversam direto, por WebRTC. Para um encontrar o outro, o site usa o servidor público e gratuito do [PeerJS](https://peerjs.com), sem garantia de disponibilidade. Algumas redes de empresa e de celular bloqueiam esse tipo de conexão. Quem criou a partida precisa manter a página aberta.
 
+**Por correspondência**, nada disso é necessário: a partida inteira viaja dentro do link, a cada lance.
+
 ## Rodar no computador e usar outros motores
 
 Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia a leitura dos dados. Use o programa auxiliar, que precisa só do Python 3:
@@ -65,7 +67,12 @@ No Windows, dê dois cliques em `computador/Abrir com motores.bat`. Para ligar o
 
 ## Onde fica o progresso
 
-No navegador de cada pessoa. Em *Progresso > Baixar cópia*, dá para guardar um arquivo e levar tudo a outro aparelho. Limpar os dados do navegador apaga o progresso.
+No navegador de cada pessoa. Em *Progresso > No computador e no celular* há dois modos de levar tudo a outro aparelho:
+
+- **Pela câmera:** um aparelho mostra um QR code, o outro lê, e os dois históricos são somados.
+- **Sozinho:** com uma conta do GitHub, o progresso fica em um gist secreto da própria pessoa. É preciso criar um código (token) só com a permissão `gist` e colar em cada aparelho. Um gist secreto não aparece em buscas, mas quem tiver o endereço consegue ler.
+
+*Baixar cópia* guarda tudo em um arquivo. Limpar os dados do navegador apaga o progresso daquele aparelho.
 
 ## Estrutura
 
@@ -92,5 +99,5 @@ O conjunto é distribuído sob a **GPLv3** (arquivo `LICENSE`), por incluir o St
 - Partidas: [rozim/ChessData](https://github.com/rozim/ChessData), até 2022.
 - Motores: [Stockfish](https://stockfishchess.org) por [stockfish.js](https://github.com/nmrugg/stockfish.js), GPLv3.
 - Peças 2D, a partir do [Lichess](https://github.com/lichess-org/lila): Clássico, de Colin M. L. Burnett, e Mérida, de Armando Hernández Marroquin (GPLv2+); Castanha, de Alexis Luengas (Apache 2.0); Celta, Fantasia e Espacial, de Maurizio Monge (MIT); Traço, de Maxime Chupin (GPLv3+); Pixel, de therealqtpi (AGPLv3+); Papel recortado, de Nikolay Anzarov, e Brinquedo, de Kosal Sen (CC BY 4.0); Desenho animado, de RhosGFX (CC0). Os nomes em português são deste site; os desenhos não foram alterados.
-- Partida por link: [PeerJS](https://github.com/peers/peerjs), MIT.
+- Partida por link: [PeerJS](https://github.com/peers/peerjs), MIT. QR code: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), de Kazuhiko Arase, MIT.
 - Regras: chess.js, BSD. Tabuleiro 3D: three.js, MIT.
