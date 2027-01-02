@@ -28,7 +28,7 @@ No celular, "Adicionar à tela inicial" instala o site como aplicativo. O que j�
 
 | Seção | O que faz |
 |---|---|
-| **Jogar** | Partida com um amigo por link, ao vivo ou por correspondência; sete adversários com estilos diferentes; editor de posição; preparação contra um adversário do Lichess ou Chess.com; partida ao vivo do Lichess |
+| **Jogar** | Partida com um amigo por link, ao vivo ou por correspondência; mais de 40 ritmos de jogo, dos usados em torneios ao ritmo livre, com etapas, acréscimos, atraso, Bronstein, byo-yomi, ampulheta, Armagedom e tempos diferentes para cada lado; sete adversários com estilos diferentes; editor de posição; preparação contra um adversário do Lichess ou Chess.com; partida ao vivo do Lichess |
 | **Táticas** | 119 mil problemas do Lichess, 66 temas. No seu nível, por tema, por faixa de rating, escada crescente, contra o relógio, sobrevivência, desafio do dia e revisão dos erros em 1, 3, 7, 16 e 35 dias |
 | **Aberturas** | O seu próprio repertório, com revisão espaçada, e 24 prontos: a linha de memória e depois a teoria, contra uma base de 309 mil partidas de mestres |
 | **Mestres** | 100 partidas célebres para adivinhar os lances; o motor compara a escolha com a da partida |
